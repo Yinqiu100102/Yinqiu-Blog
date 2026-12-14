@@ -724,6 +724,18 @@ html.hero-instant .home-hero h1 {
   border-bottom: 1px solid var(--border);
 }
 
+/* 板块内的多个子项目：与 Ci OS 保持完全一致的上下内边距（20 / 14），
+   只用一条通栏分隔线区分子项目，保证每个标题文字左右与上下边距相同 */
+.project-block + .panel-inner-title {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  margin-top: 0;
+}
+
+.project-block {
+  margin-bottom: 0;
+}
+
 /* 技术栈列表 */
 .stack-list {
   list-style: none;
@@ -1657,46 +1669,15 @@ body.nav-open {
   font-size: 0.74rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
+  /* 日期文字与时钟图标按中线对齐（图标已按字形中线校准，去掉旧的基线补偿） */
+  line-height: 1;
 }
 
 .post-tags-row .date .icon-clock {
   width: 12px;
   height: 12px;
   flex-shrink: 0;
-  transform: translateY(0.75px);
-}
-
-/* 浏览数：与日期同一视觉层级的低调计数 */
-.post-views {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--text-secondary);
-  font-size: 0.74rem;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
-.post-views .icon-eye {
-  width: 12px;
-  height: 12px;
-  flex: 0 0 auto;
-}
-
-.post-views .icon-play {
-  width: 12px;
-  height: 12px;
-  flex: 0 0 auto;
-}
-
-/* 文章页页头：跟随 .post-meta 的字号，与日期对齐 */
-.post-meta .post-views {
-  font-size: 0.78rem;
-}
-
-.post-meta .post-views .icon-eye {
-  width: 13px;
-  height: 13px;
+  transform: none;
 }
 
 /* 页面页头等处的标签：卡片式背景色块（全站圆角为 0） */
@@ -2071,6 +2052,103 @@ body.nav-open {
   border-radius: var(--r-lg);
 }
 
+/* 文章配图组（等比截图 / 演示动图）：居中、不裁剪，下方图注字号更小 */
+.article-body .article-figure {
+  margin: 24px 0;
+}
+
+.article-body .article-figure .article-shot {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 680px;
+  margin: 0 auto;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: #000;
+}
+
+.article-body .article-figure video.article-shot {
+  object-fit: contain;
+  background: #000;
+}
+
+.article-body .article-figure figcaption {
+  margin-top: 10px;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* 应用界面截图组：桌面多列、移动端两列，等比显示不裁剪 */
+.article-body .shot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+  margin: 24px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.article-body .shot-grid li {
+  margin: 0;
+}
+
+.article-body .shot-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.article-body .shot-grid span {
+  display: block;
+  margin-top: 6px;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .article-body .shot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+/* 演示视频：桌面 3 列并排，手机端单列居中；<figure> 去掉网格图里多余的边距 */
+.article-body .shot-grid-video {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+  padding: 0;
+}
+
+.article-body .shot-video {
+  margin: 0;
+}
+
+.article-body .shot-video video.article-shot {
+  width: 100%;
+  max-height: none;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .article-body .shot-grid-video {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .article-body .shot-video video.article-shot {
+    width: 72%;
+    margin: 0 auto;
+  }
+}
+
 .article-body ul,
 .article-body ol {
   margin: 18px 0;
@@ -2147,6 +2225,8 @@ body.nav-open {
   margin-right: 0;
   color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
+  /* 与 .post-tags-row .date 一致：按中线对齐 */
+  line-height: 1;
 }
 
 .post-meta.post-meta-dates .date .icon-clock {
@@ -2400,6 +2480,12 @@ html[data-article-lang='en'] .post-meta.post-meta-dates [data-lang-variant='en']
   border-radius: var(--r-xs);
   padding: 2px 8px;
   color: var(--code-text);
+  /* 长标识符（类名 / 方法名 / 链接）允许断行，避免撑出横向滚动 */
+  overflow-wrap: anywhere;
+}
+
+.article-body a {
+  overflow-wrap: anywhere;
 }
 
 .article-body pre {
@@ -2421,6 +2507,9 @@ html[data-article-lang='en'] .post-meta.post-meta-dates [data-lang-variant='en']
   border-radius: 0;
   padding: 0;
   color: inherit;
+  /* 代码块内部保持不换行：横向滚动交给 pre 自己处理，页面不跟着横向移动 */
+  overflow-wrap: normal;
+  white-space: pre;
 }
 
 /* ============ 赞助页 ============ */

@@ -32,7 +32,7 @@ export const ZH_TO_EN: Record<string, string> = {
   /* Cookie 提示 */
   'Cookie 与本地存储确认': 'Cookie and local storage notice',
   '本站如何使用 Cookie': 'How this site uses cookies',
-  '本站不设追踪型 Cookie，仅用浏览器本地存储记住偏好设置；打开文章时会向自建接口发送文章路径以统计浏览次数，不涉及任何身份信息。详见': 'This site sets no tracking cookies. It only uses browser local storage to remember your preferences; when you open an article, the article path is sent to a self-hosted endpoint to count views, with no identity information involved. See ',
+  '本站不设追踪型 Cookie，仅用浏览器本地存储记住偏好设置；页面完全静态，不会向任何服务器发送你的访问数据。详见': 'This site sets no tracking cookies. It only uses browser local storage to remember your preferences, and the site is fully static — no browsing data is sent to any server. See ',
   '隐私政策': 'Privacy Policy',
   '取消': 'Cancel',
   '知道了': 'Got it',
@@ -87,8 +87,6 @@ export const ZH_TO_EN: Record<string, string> = {
   '没有找到相关视频，换个关键词试试？': 'No matching videos. Try another keyword.',
   '正在加载视频…': 'Loading videos…',
   '暂时取不到视频列表，稍后再来看看？': "Can't load the video list right now. Check back later?",
-  /* 浏览数 */
-  '浏览': 'views',
   /* 标签 */
   '置顶': 'Pinned',
   '关于': 'About',
@@ -148,6 +146,24 @@ export const ZH_TO_EN: Record<string, string> = {
   '隐私说明': 'Privacy notes',
   /* 目录 */
   '目录': 'Contents',
+  /* HyperStatus 文章（文章正文双语手写，这里只放板块标题、标签与页面名） */
+  'HyperStatus项目日志': 'HyperStatus dev log',
+  'HyperStatus项目日志：把澎湃3.0的状态栏跟随搬回4.0': 'HyperStatus dev log: bringing HyperOS 3.0 status bar follow back to 4.0',
+  '这是什么': 'What it is',
+  '问题出在哪：函数没删，只是没人调': 'The root cause: the code is still there, nobody calls it',
+  '第一步：从 3.0 的包里找答案': 'Step one: dig the answer out of the 3.0 image',
+  '走过的弯路': 'The detour',
+  '状态栏跟随：把 StatusBar1 造出来': 'Status bar follow: recreate StatusBar1',
+  '小横条跟随：照 3.0 自建每任务容器': 'Pill follow: rebuild the per-task container like 3.0',
+  '图标隐藏和激活状态': 'Icon hiding and the activation handshake',
+  '调试：一行命令看全状态': 'Debugging: one command shows it all',
+  '一个必须记住的坑': 'One pitfall to remember',
+  '界面：全部交给 MiuiX': 'UI: leave it all to MiuiX',
+  '版本、命名和文档': 'Versioning, naming and docs',
+  '目前的进度与下一步': 'Where it stands and what comes next',
+  '项目记录': 'Project log',
+  '动效': 'Motion',
+  '系统': 'System',
   /* 图片预览浮窗 */
   '图片预览': 'Image preview',
   '关闭预览': 'Close preview',
@@ -162,6 +178,7 @@ export const TITLE_EN: Record<string, string> = {
   '/videos': 'Videos · Yinqiu',
   '/friends': 'Friend Links · Yinqiu',
   '/posts/about': 'About · Yinqiu',
+  '/posts/hyperstatus': 'HyperStatus dev log · Yinqiu',
   '/sponsor': 'Sponsor · Yinqiu',
   '/changelog': 'Changelog · Yinqiu',
   '/privacy': 'Privacy Policy · Yinqiu',
@@ -176,6 +193,7 @@ export const TITLE_ZH: Record<string, string> = {
   '/videos': '视频 · 白吟秋',
   '/friends': '友情链接 · 白吟秋',
   '/posts/about': '关于我 · 白吟秋',
+  '/posts/hyperstatus': 'HyperStatus项目日志 · 白吟秋',
   '/sponsor': '赞助 · 白吟秋',
   '/changelog': '更新日志 · 白吟秋',
   '/privacy': '隐私政策 · 白吟秋',

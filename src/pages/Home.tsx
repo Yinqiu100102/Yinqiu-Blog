@@ -16,6 +16,7 @@ import {
 } from '../components/icons';
 
 const CIOS_LINK = 'https://s.hortorinteractive.com/K4ZK47';
+const HYPERSTATUS_LINK = 'https://github.com/Yinqiu100102/HyperStatus';
 
 const STACK = [
   { name: 'React 18', desc: '界面框架' },
@@ -118,7 +119,7 @@ export default function Home() {
       <p className="home-panel-sub">{t('我做过的一些项目。')}</p>
       <section className="panel" aria-label={t('我的项目')}>
         <h3 className="panel-inner-title">Ci OS</h3>
-        <div className="panel-body">
+        <div className="panel-body project-block">
           <Zh>
             <p>
               <strong>Ci OS</strong> 是我在<strong>创游世界</strong>
@@ -165,6 +166,68 @@ export default function Home() {
               Project link:{' '}
               <a href={CIOS_LINK} target="_blank" rel="noopener">
                 {CIOS_LINK}
+              </a>
+            </p>
+          </En>
+        </div>
+        <h3 className="panel-inner-title">HyperStatus</h3>
+        <div className="panel-body project-block">
+          <Zh>
+            <p>
+              <strong>HyperStatus</strong> 是一个给小米澎湃 OS 用的 LSPosed 模块：不改系统 APK，只在运行时
+              hook，把 3.0 有、4.0 丢掉的状态栏跟随动画补回来。
+            </p>
+            <p>
+              它还支持逐项隐藏状态栏图标（可选「仅在控制中心显示」），以及隐藏桌面手势小横条、让小横条跟着应用卡片一起走。
+              所有开关默认关闭，卸载即还原。
+            </p>
+            <p>
+              项目链接：
+              <a href={HYPERSTATUS_LINK} target="_blank" rel="noopener">
+                {HYPERSTATUS_LINK}
+              </a>
+            </p>
+            <p>
+              制作过程写在文章里：
+              <a
+                href="#/posts/hyperstatus"
+                onClick={(e) => {
+                  e.preventDefault();
+                  go('/posts/hyperstatus');
+                }}
+              >
+                HyperStatus项目日志
+              </a>
+            </p>
+          </Zh>
+
+          <En>
+            <p>
+              <strong>HyperStatus</strong> is an LSPosed module for Xiaomi's HyperOS: it doesn't patch
+              system APKs and only hooks at runtime, bringing back the status bar follow animation
+              that 3.0 had and 4.0 dropped.
+            </p>
+            <p>
+              It can also hide status bar icons one by one (optionally only in Control Center), hide
+              the home-screen gesture pill, and make the pill travel with the app card. Every switch
+              defaults to off, and uninstalling restores everything.
+            </p>
+            <p>
+              Project link:{' '}
+              <a href={HYPERSTATUS_LINK} target="_blank" rel="noopener">
+                {HYPERSTATUS_LINK}
+              </a>
+            </p>
+            <p>
+              The making-of is written up here:{' '}
+              <a
+                href="#/posts/hyperstatus"
+                onClick={(e) => {
+                  e.preventDefault();
+                  go('/posts/hyperstatus');
+                }}
+              >
+                HyperStatus dev log
               </a>
             </p>
           </En>

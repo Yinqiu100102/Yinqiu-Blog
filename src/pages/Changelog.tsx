@@ -8,6 +8,11 @@ interface Entry {
 }
 
 const ENTRIES_ZH: Entry[] = [
+  { date: '2026-12-15', text: '新增文章《HyperStatus项目日志：把澎湃3.0的状态栏跟随搬回4.0》：记录一个给澎湃 OS 用的 LSPosed 模块的制作过程，正文含 6 张界面截图和一段 24 秒完整演示视频' },
+  { date: '2026-12-15', text: '文章列表改为置顶优先、其余按日期新→旧排列，置顶文章不再被新文章挤到后面；文章卡片与文章内页的时钟图标与日期文字做了垂直中线对齐' },
+  { date: '2026-12-15', text: '移除文章浏览数功能与全部后端接口（api/ 目录、环境变量与 PHP 脚本）：站点回归纯静态，隐私政策、Cookie 提示与 README 同步更新' },
+  { date: '2026-12-15', text: '修复手机端文章页可横向滑动的问题：正文里的长方法名与链接会自动断行，不再撑破页面宽度' },
+  { date: '2026-12-15', text: '首页「我的项目」新增 HyperStatus 项目条目，与 Ci OS 同卡片内分区展示，标题与正文的内边距统一对齐' },
   { date: '2026-10-24', text: '视频页改版：卡片只保留封面、标题、简介与发布日期，日期移到标题上方左侧，简介显示在标题下方（最多三行，超长悬停可看全文）；发布日期的时钟图标与文字做光学对齐，修正在 125% 缩放屏上图标偏低的问题；数据抓取重写为搭空间页自身请求的便车（滚动加载时拦截响应），不再调用需要 wbi 签名的接口，绕开了连续多日失败的B站风控' },
   { date: '2026-10-24', text: '边角样式切换加入全站过渡：圆角变量改为可插值的长度，在直角与圆角之间切换时全站圆角同步生长或收平，不再瞬间跳变；胶囊元素改用确定半径，过渡中途的形状变化更均匀；未设置过偏好的首访也直接从首帧按圆角渲染' },
   { date: '2026-10-24', text: '修复首页头像与名字飞入顶栏时被打断会瞬移回起点的问题：反向滚动现在从当前位置平滑掉头，飞行时长按剩余距离折算，落位渐隐阶段同样可以被接管' },
@@ -17,7 +22,6 @@ const ENTRIES_ZH: Entry[] = [
   { date: '2026-10-13', text: '文章页顶部新增「返回文章列表」按钮，看完文章可一键回到列表；圆角风格下导航栏头像也改为胶囊形，与一级按钮保持一致' },
   { date: '2026-10-12', text: '提示条底部新增进度条：与 3 秒自动消失同步，从满宽向左收缩直至滑出，颜色与提示条左侧强调条一致；拖拽时进度暂停，松手后重新计时。深色模式下提示条底色压暗，观感更沉稳' },
   { date: '2026-10-12', text: '圆角风格：板块与内部卡片的圆角拉开层级（外大内小），导航栏一级按钮改为胶囊形；导航栏两端边距收紧、深浅切换与菜单按钮间距缩小，页面滚动到头时不再触发浏览器的越界回弹与下拉刷新' },
-  { date: '2026-10-12', text: '隐私政策补充文章浏览数说明（仅统计路径与次数、不涉及身份信息），Cookie 弹窗提示同步更新；修复首页「敬请期待」按钮与「阅读文章」按钮高度不一致' },
   { date: '2026-10-10', text: '首页「敬请期待」按钮改为可点击，点击后从右上角滑出提示条；提示条支持多条同时显示并向下堆叠到接近网页底部，停稳 3 秒后自动消失，也可用指针向右拖动划出' },
   { date: '2026-10-10', text: '提示条动画：从视口右外侧偏下斜向往左上滑入，纵向先到位再水平滑入，进出场与堆叠重排统一为 0.55 秒缓出曲线；材质沿用站内浮层的半透明底 + 遮罩模糊' },
   { date: '2026-10-09', text: '设置页新增「样式」选项：可在直角风格与圆角风格之间切换全站边角，圆角风格为小圆角 + 曲率连续（G2）的超椭圆转角' },
@@ -85,6 +89,11 @@ const ENTRIES_ZH: Entry[] = [
 ];
 
 const ENTRIES_EN: Entry[] = [
+  { date: '2026-12-15', text: 'New article "HyperStatus dev log: bringing HyperOS 3.0 status bar follow back to 4.0": how an LSPosed module for HyperOS was built, with six UI screenshots and a 24-second full demo video' },
+  { date: '2026-12-15', text: 'The article list keeps pinned posts first and sorts the rest newest-first, so a pinned post no longer gets pushed back; clock icons and date text in post cards and article heads are now vertically centre-aligned' },
+  { date: '2026-12-15', text: 'Removed article view counts and the whole backend (api/ directory, env vars, PHP scripts): the site is fully static again, with the privacy policy, cookie notice and README updated to match' },
+  { date: '2026-12-15', text: 'Fixed horizontal scrolling on mobile article pages: long method names and links in the body now wrap instead of widening the page' },
+  { date: '2026-12-15', text: 'Added HyperStatus to the Home "Projects" section in the same panel as Ci OS, with title and body paddings aligned' },
   { date: '2026-10-24', text: 'The Videos page was reworked: cards now show only the cover, title, description and publish date, with the date above the title on the left and the description below it (clamped to three lines, full text on hover); the clock icon next to the publish date is now optically aligned with the text, fixing it sitting too low on 125%-scaled displays; the fetcher was rewritten to piggyback on the space page\'s own requests (intercepting responses while scrolling) instead of calling the wbi-signed API, working around Bilibili\'s risk control that had been failing for days' },
   { date: '2026-10-24', text: 'Corner-style switching now animates across the whole site: the radius variables became interpolable lengths, so every corner grows or settles in sync when switching between square and rounded instead of snapping; pill elements use a fixed radius so the shape changes evenly through the transition; first-time visitors without a stored preference now render rounded from the very first frame' },
   { date: '2026-10-24', text: 'Fixed the home avatar and name snapping back to their starting point when the flight into the header was interrupted: scrolling back now turns around smoothly from the current position, the duration is scaled to the remaining distance, and the fade-out after landing can be taken over too' },
@@ -94,7 +103,6 @@ const ENTRIES_EN: Entry[] = [
   { date: '2026-10-13', text: 'Added a "Back to articles" button at the top of post pages so you can return to the list in one click; in the rounded style, the navbar avatar is now pill-shaped too, matching the other navbar buttons' },
   { date: '2026-10-12', text: 'Toasts now show a progress bar along the bottom, synchronized with the 3-second auto-dismiss: it shrinks from full width until the toast slides out, colored like the accent bar on the left; the progress pauses while dragging and restarts after release. In dark mode the toast background is darkened for a calmer look' },
   { date: '2026-10-12', text: 'Rounded style: nested cards inside a panel now use a smaller radius than the panel itself, and top-level navbar buttons became pill-shaped; the navbar edge margins were tightened, the theme and menu buttons sit closer together, and hard overscroll no longer triggers the browser bounce or pull-to-refresh' },
-  { date: '2026-10-12', text: 'The privacy policy now explains article view counting (paths and counts only, never identity), with the cookie notice updated to match; fixed a height mismatch between the "Read posts" and "Stay tuned" buttons on the home page' },
   { date: '2026-10-10', text: 'The home "Coming soon" button is now clickable and slides a toast in from the top-right corner; toasts can be shown together and stack downwards until they almost reach the bottom of the page, dismiss themselves after 3 seconds, and can also be dragged away to the right with the pointer' },
   { date: '2026-10-10', text: 'Toast motion: they enter diagonally from below the right edge of the viewport, settling vertically first and then sliding in horizontally, with the enter, exit and stack-reflow animations all on one 0.55s ease-out curve; the material reuses the site overlay look of a translucent fill plus backdrop blur' },
   { date: '2026-10-09', text: 'Added a "Corners" option to Settings: switch the site-wide corner style between right-angle and rounded, where rounded uses a small radius with a curvature-continuous (G2) squircle' },

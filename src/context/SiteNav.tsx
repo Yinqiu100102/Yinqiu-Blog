@@ -9,6 +9,7 @@ export const ORDER = [
   '/archive',
   '/friends',
   '/posts/about',
+  '/posts/hyperstatus',
   '/changelog',
   '/sponsor',
   '/privacy',

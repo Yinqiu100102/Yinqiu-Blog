@@ -3,8 +3,7 @@ import { useSiteNav } from '../context/SiteNav';
 import { En, TranslateNote, Zh } from '../components/LangVariant';
 import { Panel } from '../components/Panel';
 import { Giscus } from '../components/Giscus';
-import { IconArrowLeft, IconClockSmall, IconEye, IconGmail, IconMail163, IconPin, IconQq } from '../components/icons';
-import { useViewCount } from '../hooks/useViews';
+import { IconArrowLeft, IconClockSmall, IconGmail, IconMail163, IconPin, IconQq } from '../components/icons';
 
 /* 联系方式：每个邮箱带对应服务的图标 */
 const MAILS_ZH = [
@@ -16,8 +15,6 @@ const MAILS_ZH = [
 export default function About() {
   const t = useT();
   const { go } = useSiteNav();
-  /* 进入文章时记一次浏览，返回展示用的最新值 */
-  const views = useViewCount('/posts/about');
   const projectLink = 'https://s.hortorinteractive.com/K4ZK47';
   const cover = import.meta.env.BASE_URL + 'images/Image_1764458904822.jpg';
 
@@ -54,13 +51,6 @@ export default function About() {
               Published 2026-09-04 · Updated 2026-09-06
             </span>
           </En>
-          <span className="post-views" aria-label={`${views ?? 0} ${t('浏览')}`}>
-            <IconEye />
-            <span data-lang-variant="zh">{views ?? '-'} 次浏览</span>
-            <span data-lang-variant="en" lang="en">
-              {views ?? '-'} {views === 1 ? 'view' : 'views'}
-            </span>
-          </span>
           <span className="tags">
             <span className="tag tag-pin"><IconPin />{t('置顶')}</span>
             <span className="tag">{'#'}{t('关于')}</span>

@@ -15,6 +15,7 @@ import Changelog from './pages/Changelog';
 import Sponsor from './pages/Sponsor';
 import Privacy from './pages/Privacy';
 import Settings from './pages/Settings';
+import HyperStatusPost from './pages/HyperStatus';
 import NotFound from './pages/NotFound';
 
 /* 按当前路由与语言同步页面标题 */
@@ -41,6 +42,7 @@ export default function App() {
             <Route path="/archive" element={<Archive />} />
             <Route path="/friends" element={<Friends />} />
             <Route path="/posts/about" element={<About />} />
+            <Route path="/posts/hyperstatus" element={<HyperStatusPost />} />
             <Route path="/changelog" element={<Changelog />} />
             <Route path="/sponsor" element={<Sponsor />} />
             <Route path="/privacy" element={<Privacy />} />

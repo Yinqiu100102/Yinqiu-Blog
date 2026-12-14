@@ -31,6 +31,12 @@ export default function Archive() {
             <h2>2026</h2>
             <ul className="archive-list">
               <li>
+                <span className="date">2026-12-14</span>
+                <a href="#/posts/hyperstatus" onClick={nav('/posts/hyperstatus')}>
+                  HyperStatus项目日志
+                </a>
+              </li>
+              <li>
                 <span className="date">2026-09-04</span>
                 <a href="#/posts/about" onClick={nav('/posts/about')}>
                   关于我
@@ -44,6 +50,12 @@ export default function Archive() {
           <div className="archive-group">
             <h2>2026</h2>
             <ul className="archive-list">
+              <li>
+                <span className="date">2026-12-14</span>
+                <a href="#/posts/hyperstatus" onClick={nav('/posts/hyperstatus')}>
+                  HyperStatus dev log
+                </a>
+              </li>
               <li>
                 <span className="date">2026-09-04</span>
                 <a href="#/posts/about" onClick={nav('/posts/about')}>

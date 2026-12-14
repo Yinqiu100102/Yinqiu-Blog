@@ -1,18 +1,15 @@
 import { usePrefs, useT } from '../context/Prefs';
-import { POSTS, postSearchText } from '../data/posts';
+import { POSTS, postSearchText, sortPosts } from '../data/posts';
 import { PostItem } from '../components/PostItem';
 import { TranslateNote } from '../components/LangVariant';
 import { useSearch } from '../hooks/useSearch';
-import { useViews } from '../hooks/useViews';
-
-/* 站内全部文章路径，用于一次性批量取回浏览数 */
-const POST_PATHS = POSTS.map((post) => post.href);
 
 export default function Posts() {
   const t = useT();
   const { lang } = usePrefs();
   const search = useSearch(POSTS, postSearchText);
-  const views = useViews(POST_PATHS);
+  /* 展示顺序：置顶文章永远在前，其余按日期新→旧 */
+  const shown = sortPosts(search.results);
 
   return (
     <main className="page-main container">
@@ -52,8 +49,8 @@ export default function Posts() {
               {t('没有找到相关文章，换个关键词试试？')}
             </p>
             <TranslateNote />
-            {search.results.map((post) => (
-              <PostItem key={post.href} post={post} views={views?.[post.href]} />
+            {shown.map((post) => (
+              <PostItem key={post.href} post={post} />
             ))}
           </div>
         </div>
