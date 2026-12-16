@@ -5,9 +5,16 @@ interface Shot {
   src: string;
   alt: string;
   name: string;
+  /** 视频附件：浮窗里用 <video> 播放，而不是 <img> */
+  video?: boolean;
+  /** 视频封面（可选） */
+  poster?: string;
 }
 
-/* 文章内图片浮窗预览 + 下载：点击 .article-body 里的图片打开全屏浮窗 */
+/* 文章内图片 / 视频附件浮窗预览 + 下载：
+   - 点击 .article-body 里的图片打开图片浮窗；
+   - 点击带 data-lb-video 的附件（href 指向视频文件）打开视频浮窗；
+   - 正文里的视频本身以附件卡片呈现，不再内联放大显示。 */
 export function Lightbox() {
   const [shot, setShot] = useState<Shot | null>(null);
   const closeTimer = useRef<number | null>(null);
@@ -43,11 +50,36 @@ export function Lightbox() {
     closeTimer.current = window.setTimeout(unlockScroll, 300);
   }, [unlockScroll]);
 
-  /* 事件委托：点击正文图片即打开浮窗 */
+  /* 事件委托：点击正文图片 / 视频附件即打开浮窗 */
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const target = e.target as Element | null;
-      const img = target instanceof Element ? target.closest('.article-body img') : null;
+      if (!(target instanceof Element)) {
+        return;
+      }
+
+      /* 视频附件：href 指向视频文件、带 data-lb-video 标记 */
+      const videoLink = target.closest('.article-body a[data-lb-video]');
+      if (videoLink instanceof HTMLAnchorElement) {
+        e.preventDefault();
+        e.stopPropagation();
+        const src = videoLink.href;
+        const name = src.split('/').pop()?.split('?')[0] || 'video';
+        if (closeTimer.current !== null) {
+          window.clearTimeout(closeTimer.current);
+        }
+        setShot({
+          src,
+          alt: videoLink.getAttribute('aria-label') || name,
+          name,
+          video: true,
+          poster: videoLink.getAttribute('data-lb-poster') || undefined
+        });
+        lockScroll();
+        return;
+      }
+
+      const img = target.closest('.article-body img');
       if (!(img instanceof HTMLImageElement)) {
         return;
       }
@@ -95,10 +127,22 @@ export function Lightbox() {
         ×
       </button>
       <figure className="lb-figure">
-        <img className="lb-img" alt={shot?.alt ?? ''} src={shot?.src ?? ''} />
+        {shot?.video ? (
+          <video
+            className="lb-video"
+            src={shot.src}
+            poster={shot.poster}
+            controls
+            autoPlay
+            playsInline
+            aria-label={shot.alt}
+          />
+        ) : (
+          <img className="lb-img" alt={shot?.alt ?? ''} src={shot?.src ?? ''} />
+        )}
         <figcaption className="lb-bar">
           <a className="lb-download" href={shot?.src ?? '#'} download={shot?.name}>
-            {t('下载图片')}
+            {shot?.video ? t('下载视频') : t('下载图片')}
           </a>
         </figcaption>
       </figure>

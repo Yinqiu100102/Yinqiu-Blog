@@ -3,26 +3,37 @@ import { useSiteNav } from '../context/SiteNav';
 import { En, TranslateNote, Zh } from '../components/LangVariant';
 import { Panel } from '../components/Panel';
 import { Giscus } from '../components/Giscus';
-import { IconArrowLeft, IconClockSmall } from '../components/icons';
+import { IconArrowLeft, IconClockSmall, IconPlay } from '../components/icons';
 
 const REPO_LINK = 'https://github.com/Yinqiu100102/HyperStatus';
 const DEMO_POSTER = 'images/hyperstatus-demo.jpg';
 const DEMO_VIDEO = 'images/hyperstatus-follow.webm';
 
-function DemoVideo({ alt }: { alt: string }) {
+function VideoAttachment({ alt }: { alt: string }) {
+  const t = useT();
+  const src = `${import.meta.env.BASE_URL}${DEMO_VIDEO}`;
+  const poster = `${import.meta.env.BASE_URL}${DEMO_POSTER}`;
   return (
-    <video
-      className="article-shot"
-      src={`${import.meta.env.BASE_URL}${DEMO_VIDEO}`}
-      poster={`${import.meta.env.BASE_URL}${DEMO_POSTER}`}
-      autoPlay
-      muted
-      loop
-      playsInline
-      controls
-      preload="metadata"
-      aria-label={alt}
-    />
+    <div className="video-attach">
+      <a
+        className="video-attach-main"
+        href={src}
+        data-lb-video
+        data-lb-poster={poster}
+        aria-label={alt}
+      >
+        <span className="video-attach-icon" aria-hidden="true">
+          <IconPlay />
+        </span>
+        <span className="video-attach-info">
+          <strong>hyperstatus-follow.webm</strong>
+          <span>{t('演示视频 · 24 秒 · 3.6 MB')}</span>
+        </span>
+      </a>
+      <a className="video-attach-download" href={src} download>
+        {t('下载')}
+      </a>
+    </div>
   );
 }
 
@@ -119,8 +130,8 @@ export default function HyperStatusPost() {
               {REPO_LINK}
             </a>
           </p>
-          <figure className="article-figure shot-video">
-            <DemoVideo alt="HyperStatus 状态栏跟随开启后的完整演示：打开应用、回到桌面、下拉控制中心" />
+          <figure className="article-figure">
+            <VideoAttachment alt="HyperStatus 状态栏跟随开启后的完整演示：打开应用、回到桌面、下拉控制中心" />
             <figcaption>完整演示（24 秒）：桌面 → 打开应用 → 回桌面 → 下拉控制中心</figcaption>
           </figure>
           <blockquote>一句话：3.0 有、4.0 没了的东西，用 hook 把它原样补回来。</blockquote>
@@ -154,9 +165,9 @@ export default function HyperStatusPost() {
               {REPO_LINK}
             </a>
           </p>
-          <figure className="article-figure shot-video">
-            <DemoVideo alt="Full HyperStatus status bar follow demo: open an app, back to home, pull down Control Center" />
-            <figcaption>Full demo (24 s): home → open an app → back home → Control Center</figcaption>
+          <figure className="article-figure">
+            <VideoAttachment alt="Full HyperStatus status bar follow demo: open an app, back to home, pull down Control Center" />
+            <figcaption>完整演示（24 秒）：桌面 → 打开应用 → 回桌面 → 下拉控制中心</figcaption>
           </figure>
           <blockquote>
             One line: whatever 3.0 had and 4.0 lost, I try to put it back with hooks.

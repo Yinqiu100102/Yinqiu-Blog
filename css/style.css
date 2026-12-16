@@ -2068,16 +2068,94 @@ body.nav-open {
   background: #000;
 }
 
-.article-body .article-figure video.article-shot {
-  object-fit: contain;
-  background: #000;
-}
-
 .article-body .article-figure figcaption {
   margin-top: 10px;
   color: var(--text-secondary);
   font-size: 0.8rem;
   text-align: center;
+}
+
+/* 视频附件卡片：紧凑一行，点击打开浮窗播放（桌面端不再内联撑大页面） */
+.video-attach {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.video-attach-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface-hover);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.22s var(--ease);
+}
+
+.video-attach-main:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.video-attach-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--accent);
+}
+
+.video-attach-icon .icon-play {
+  width: 16px;
+  height: 16px;
+}
+
+.video-attach-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.video-attach-info strong {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.video-attach-info span {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.video-attach-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: border-color 0.22s var(--ease), color 0.22s var(--ease);
+}
+
+.video-attach-download:hover {
+  border-color: var(--accent);
+  color: var(--text);
+  text-decoration: none;
 }
 
 /* 应用界面截图组：桌面多列、移动端两列，等比显示不裁剪 */
@@ -2115,37 +2193,6 @@ body.nav-open {
   .article-body .shot-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
-  }
-}
-
-/* 演示视频：桌面 3 列并排，手机端单列居中；<figure> 去掉网格图里多余的边距 */
-.article-body .shot-grid-video {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin: 24px 0;
-  padding: 0;
-}
-
-.article-body .shot-video {
-  margin: 0;
-}
-
-.article-body .shot-video video.article-shot {
-  width: 100%;
-  max-height: none;
-  cursor: pointer;
-}
-
-@media (max-width: 640px) {
-  .article-body .shot-grid-video {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .article-body .shot-video video.article-shot {
-    width: 72%;
-    margin: 0 auto;
   }
 }
 
@@ -2819,6 +2866,19 @@ html[data-article-lang='en'] .post-meta.post-meta-dates [data-lang-variant='en']
 .lb.open .lb-img {
   opacity: 1;
   transform: none;
+}
+
+/* 视频浮窗：竖屏视频限高显示，避免在电脑上占满屏幕 */
+.lb-video {
+  display: block;
+  max-width: min(92vw, 420px);
+  max-height: 76vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--r-lg);
 }
 
 .lb-bar {

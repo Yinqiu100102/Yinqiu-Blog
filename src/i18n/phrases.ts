@@ -167,7 +167,10 @@ export const ZH_TO_EN: Record<string, string> = {
   /* 图片预览浮窗 */
   '图片预览': 'Image preview',
   '关闭预览': 'Close preview',
-  '下载图片': 'Download image'
+  '下载图片': 'Download image',
+  '下载视频': 'Download video',
+  '下载': 'Download',
+  '演示视频 · 24 秒 · 3.6 MB': 'Demo video · 24 s · 3.6 MB'
 };
 
 /* 各页面英文标题 */
